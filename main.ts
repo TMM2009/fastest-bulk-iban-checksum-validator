@@ -2,10 +2,12 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ibanPattern = /^[A-Z]{2}\d{2}[A-Z0-9]+$/;
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-for (const name of readdirSync('/input')) {
+for (const name of readdirSync(inputDir)) {
   if (!name.endsWith('.in')) continue;
-  const lines = readFileSync(join('/input', name), 'utf8').split('\n');
+  const lines = readFileSync(join(inputDir, name), 'utf8').split('\n');
   if (lines.at(-1) === '') lines.pop();
   const output = new Array(lines.length);
 
@@ -26,5 +28,5 @@ for (const name of readdirSync('/input')) {
     output[i] = country + (valid ? ' VALID' : ' INVALID');
   }
 
-  writeFileSync(join('/output', name.slice(0, -3) + '.out'), output.join('\n') + (output.length ? '\n' : ''));
+  writeFileSync(join(outputDir, name.slice(0, -3) + '.out'), output.join('\n') + (output.length ? '\n' : ''));
 }
