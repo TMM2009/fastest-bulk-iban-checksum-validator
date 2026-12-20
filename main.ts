@@ -15,7 +15,7 @@ for (const name of readdirSync(inputDir)) {
     const iban = lines[i].replaceAll(' ', '').toUpperCase();
     const country = /^[A-Z]{2}/.test(iban) ? iban.slice(0, 2) : 'XX';
     let remainder = 0;
-    let valid = country !== 'XX' && iban.length >= 15 && iban.length <= 34 && ibanPattern.test(iban);
+    let valid = iban.length >= 15 && iban.length <= 34 && ibanPattern.test(iban);
 
     if (valid) {
       for (let j = 4; j < iban.length + 4; j++) {
